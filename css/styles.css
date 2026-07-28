@@ -107,11 +107,11 @@ body {
     100% { transform: translateX(-50%); }
 }
 
-/* ===== Scroll reveal ===== */
+/* ===== Scroll reveal (CRED-style drop-in) ===== */
 .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
 }
 
@@ -120,8 +120,73 @@ body {
     transform: none;
 }
 
+/* Grid/flex containers: keep the wrapper visible, stagger the children dropping in */
+.reveal-parent {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-parent.in .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--rd, 0ms);
+}
+
+/* ===== Hover highlight for links (animated underline sweep) ===== */
+.hl {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    background-size: 0% 1.5px;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+.hl:hover {
+    background-size: 100% 1.5px;
+}
+
+/* ===== Hover highlight for headings (marker sweep) ===== */
+.hl-mark {
+    background-image: linear-gradient(var(--primary), var(--primary));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    padding: 0.04em 0.1em;
+    margin: 0 -0.1em;
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    cursor: default;
+}
+
+.hl-mark:hover {
+    background-size: 100% 100%;
+    color: var(--on-primary);
+}
+
+/* ===== Tactile card lift ===== */
+.card-lift {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease, background-color 0.4s ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal, .reveal-item { opacity: 1; transform: none; transition: none; }
+    .reveal-parent.in .reveal-item { transition-delay: 0ms; }
+    .card-lift:hover { transform: none; }
     .logo-scroll { animation: none; }
 }
 

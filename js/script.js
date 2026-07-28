@@ -75,6 +75,36 @@ document.addEventListener("DOMContentLoaded", () => {
         onScroll();
     }
 
+    // CRED-style micro-interactions -------------------------------------
+    const isButton = (el) => /bg-primary|bg-on-primary|rounded-lg|wa-fab/.test(el.className);
+
+    // Animated underline on hover for text links (skip buttons)
+    document.querySelectorAll("nav a, .mob-menu a, footer a, main p a, main li a").forEach((a) => {
+        if (!isButton(a)) a.classList.add("hl");
+    });
+
+    // Marker highlight on hover for section headings (skip headings on dark CTA panels)
+    document.querySelectorAll("main h2, main h3").forEach((h) => {
+        if (!h.closest(".bg-primary")) h.classList.add("hl-mark");
+    });
+
+    // Tactile lift on bordered cards
+    document.querySelectorAll('main div[class*="border-accent-subtle"][class*="rounded-lg"]').forEach((c) => {
+        c.classList.add("card-lift");
+    });
+
+    // Staggered drop-in: turn grid/bento reveal containers into staggered parents
+    document.querySelectorAll(".reveal").forEach((el) => {
+        const isGrid = /\bgrid\b|\bbento-grid\b/.test(el.className) && el.children.length > 1;
+        if (isGrid) {
+            el.classList.add("reveal-parent");
+            Array.from(el.children).forEach((child, i) => {
+                child.classList.add("reveal-item");
+                child.style.setProperty("--rd", i * 85 + "ms");
+            });
+        }
+    });
+
     // Scroll reveal
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && revealEls.length) {
